@@ -1,3 +1,17 @@
+# US Air Quality Index Analysis (1980-2022)
+
+**[Open the live dashboard](https://syed-abdullah-hassan-zaidi0.github.io/AirQualityIndexUsa/)** (no sign-in needed)
+
+[![US Air Quality Index dashboard](docs/dashboard.jpg)](https://syed-abdullah-hassan-zaidi0.github.io/AirQualityIndexUsa/)
+
+| File | What it is |
+|---|---|
+| `US Air Quality Dashboard.pbix` | Current Power BI dashboard |
+| `docs/index.html` | Live web version of the dashboard |
+| `US_AQI DATA CLEANING CODE.ipynb` | Python data checks |
+| `US_AQI_ Data Transformation.sql` | SQL analysis and aggregation |
+| `US_AQI.pbix`, `Dashboard 1-3.PNG` | First version of the dashboard |
+
 # Problem Statement
 Air pollution is a critical issue that affects the health and well-being of millions across the United States. With increasing industrialization, urbanization, and environmental challenges, understanding air quality trends is vital for making informed policy and public health decisions. This project aims to analyze air quality data from 1980 to 2022, providing insights into the most affected regions, identifying seasonal patterns, and highlighting the pollutants contributing to poor air quality.
 
@@ -15,20 +29,23 @@ This PowerBI-based project leverages historical air quality data from the United
 # Key Insights:
 
 1.Regional and Yearly AQI Trends:
-Pacific West has historically shown higher AQI values, peaking around the early 2000s, though air quality has improved over time.
-Other regions, such as Great Plains and Southeast, exhibit lower AQI levels, indicating better air quality and fewer pollution-related issues.
+The national average AQI fell from 57.3 in 1980 to 41.9 in 2021. Pacific West has historically shown higher AQI values, falling from 68.2 in 1980 to around 40 in 2019.
+Great Plains (40.3) and Mountain West (43.5) have the lowest averages, indicating better air quality.
 Overall, there is a visible decline in AQI across most regions, suggesting improvements in air quality, possibly due to environmental regulations and cleaner technologies.
 
 2.Seasonal Air Quality Patterns:
-The summer months show the highest AQI values, likely due to smog, wildfires, and increased vehicular emissions. In contrast, winter typically has the lowest AQI, indicating cleaner air during colder months.
+The summer months show the highest AQI values (average 56.5), likely due to smog, wildfires, and increased vehicular emissions. In contrast, winter has the lowest AQI (39.1), indicating cleaner air during colder months.
 
 3.State-Level Analysis:
-California has the highest average AQI, making it the state with the worst air quality, largely driven by factors such as industrial emissions, traffic congestion, and wildfire smoke.
-On the opposite end, Hawaii consistently exhibits the best air quality, with minimal pollution due to its geographic isolation and lower industrial activities.
+District of Columbia has the highest average AQI (70.4). Among the 50 states California is highest (63.8), likely driven by factors such as industrial emissions, traffic congestion, and wildfire smoke.
+On the opposite end, Hawaii has the lowest average AQI (26.6), with minimal pollution due to its geographic isolation and lower industrial activities.
 
 4.Pollution Categories and Key Pollutants:
-The majority of AQI data falls into the "Good" category, but significant portions are still categorized as "Unhealthy" and "Very Unhealthy."
-Key pollutants such as Ozone (O3) and PM10 are the most prevalent contributors to poor air quality, with other pollutants like CO and NO2 playing lesser roles.
+70.1% of readings fall into the "Good" category, and 5.4% are above AQI 100.
+Ozone (O3) is the main pollutant in 83% of the readings above AQI 100, followed by PM2.5 (9%). CO, NO2 and PM10 play lesser roles.
+
+How averages are calculated:
+Every average is weighted by the number of daily readings. The first version averaged rows that were already averages, which made the numbers too high (70.7 overall instead of 46.7).
 
 # Data Source:
 Data Used: US Air Quality Data (1980-Present)
